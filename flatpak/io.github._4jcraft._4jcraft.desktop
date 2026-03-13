@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=4JCraft
+Comment=Minecraft Legacy Console Edition port for Linux
+Exec=4jcraft
+Icon=io.github._4jcraft._4jcraft
+Terminal=false
+Type=Application
+Categories=Game;
+Keywords=minecraft;legacy;console;4jcraft;

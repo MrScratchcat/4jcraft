@@ -1,0 +1,57 @@
+app-id: io.github._4jcraft._4jcraft
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.llvm18
+command: 4jcraft
+
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --persist=.4jcraft
+
+build-options:
+  append-path: /usr/lib/sdk/llvm18/bin
+  prepend-ld-library-path: /usr/lib/sdk/llvm18/lib
+
+modules:
+  - name: glu
+    buildsystem: meson
+    sources:
+      - type: archive
+        url: https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz
+        sha256: bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f
+
+  - name: 4jcraft
+    buildsystem: meson
+    build-options:
+      env:
+        CC: clang
+        CXX: clang++
+        CC_LD: lld
+        CXX_LD: lld
+    post-install:
+      # Copy full Common assets tree (fonts, textures, etc.) that meson install doesn't cover
+      - cp -rn /run/build/4jcraft/Minecraft.Assets/Common/* ${FLATPAK_DEST}/Common/ || true
+      # Copy music and sound if not already installed
+      - mkdir -p ${FLATPAK_DEST}/music ${FLATPAK_DEST}/Sound
+      - cp -rn /run/build/4jcraft/Minecraft.Assets/Common/music/* ${FLATPAK_DEST}/music/ || true
+      - cp -rn /run/build/4jcraft/Minecraft.Assets/DurangoMedia/Sound/* ${FLATPAK_DEST}/Sound/ || true
+      # Install the wrapper script
+      - install -Dm755 /run/build/4jcraft/flatpak/4jcraft.sh ${FLATPAK_DEST}/bin/4jcraft
+      # Install desktop file
+      - install -Dm644 /run/build/4jcraft/flatpak/io.github._4jcraft._4jcraft.desktop ${FLATPAK_DEST}/share/applications/io.github._4jcraft._4jcraft.desktop
+      # Install AppStream metainfo
+      - install -Dm644 /run/build/4jcraft/flatpak/io.github._4jcraft._4jcraft.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github._4jcraft._4jcraft.metainfo.xml
+      # Install pre-converted PNG icons
+      - install -Dm644 /run/build/4jcraft/flatpak/io.github._4jcraft._4jcraft-64.png ${FLATPAK_DEST}/share/icons/hicolor/64x64/apps/io.github._4jcraft._4jcraft.png
+      - install -Dm644 /run/build/4jcraft/flatpak/io.github._4jcraft._4jcraft-128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github._4jcraft._4jcraft.png
+      - install -Dm644 /run/build/4jcraft/flatpak/io.github._4jcraft._4jcraft-256.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/io.github._4jcraft._4jcraft.png
+      - install -Dm644 /run/build/4jcraft/flatpak/io.github._4jcraft._4jcraft-512.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/io.github._4jcraft._4jcraft.png
+    sources:
+      - type: dir
+        path: ..

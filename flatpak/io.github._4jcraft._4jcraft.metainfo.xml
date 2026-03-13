@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github._4jcraft._4jcraft</id>
+  <name>4JCraft</name>
+  <summary>Minecraft Legacy Console Edition port for Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+
+  <description>
+    <p>
+      4JCraft is a modified version of Minecraft Console Legacy Edition aimed at
+      porting old Minecraft to different platforms and refactoring the codebase to
+      improve organization and use modern C++ features.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github._4jcraft._4jcraft.desktop</launchable>
+
+  <url type="homepage">https://github.com/4jcraft/4jcraft</url>
+  <url type="bugtracker">https://github.com/4jcraft/4jcraft/issues</url>
+
+  <provides>
+    <binary>4jcraft</binary>
+  </provides>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.1.0" date="2025-01-01">
+      <description>
+        <p>Initial Flatpak release.</p>
+      </description>
+    </release>
+  </releases>
+</component>
